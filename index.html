@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hamza Shaikh - Web Developer Portfolio</title>
+    <!-- Load Tailwind CSS --><script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Lucide Icons --><script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        /* Custom CSS for Futuristic, Balanced-Glow Theme */
+        :root {
+            --accent-blue: #00FFFF; /* Retaining the vibrant color */
+            /* Reintroduced glow at ~50% intensity (lighter, less spread) */
+            --futuristic-glow: 0 0 5px rgba(0, 255, 255, 0.4), 0 0 10px rgba(0, 255, 255, 0.1);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0d0d0d; /* Deep Dark Background */
+        }
+        .futuristic-accent {
+            color: var(--accent-blue);
+            /* Subtler text shadow for primary glow effect */
+            text-shadow: 0 0 1px var(--accent-blue), 0 0 4px rgba(0, 255, 255, 0.4);
+        }
+        .futuristic-border {
+            border: 1px solid var(--accent-blue);
+            /* Applying the reduced glow to borders/cards */
+            box-shadow: var(--futuristic-glow);
+        }
+        
+        /* Button Styles - Sharp and Interactive */
+        .futuristic-button {
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            border: 2px solid var(--accent-blue);
+            /* Initial shadow is minimal */
+            box-shadow: 0 0 5px rgba(0, 255, 255, 0.3);
+        }
+        .futuristic-button:hover {
+            transform: translateY(-3px); /* Stronger lift effect */
+            background-color: #00FFFF25;
+            /* Stronger, but controlled glow on hover */
+            box-shadow: 0 0 10px var(--accent-blue), 0 0 20px rgba(0, 255, 255, 0.4); 
+        }
+
+        /* Navbar Link Styles - Sharp and Animated */
+        .nav-link-hover {
+            transition: all 0.2s ease-in-out;
+            color: #ccc; /* Default color before hover */
+            display: inline-block; /* Required for transform */
+        }
+        .nav-link-hover:hover {
+            color: var(--accent-blue);
+            /* Subtle text glow for hover */
+            text-shadow: 0 0 3px var(--accent-blue);
+            transform: translateY(-1.5px); /* Fancy subtle lift */
+        }
+        
+        .section-separator {
+            width: 70%;
+            height: 1px;
+            /* Sharp line gradient for separation, maintaining visibility */
+            background: linear-gradient(90deg, transparent, var(--accent-blue), #2c2c2c, var(--accent-blue), transparent);
+            margin: 6rem auto;
+            opacity: 0.9;
+        }
+
+        /* NEW: Canvas for Particle Effect */
+        #fun-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: -1; /* Ensures it is behind all content */
+            pointer-events: none; /* Allows clicks/interaction with elements beneath */
+        }
+
+        /* Responsive Scrollbar Style */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-thumb {
+            background-color: var(--accent-blue);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-track { background-color: #1a1a1a; }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'accent-blue': 'var(--accent-blue)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="text-gray-100 antialiased min-h-screen">
+    <!-- FUN ELEMENT: Cyber Particle Trail Canvas -->
+    <canvas id="fun-canvas"></canvas>
+
+    <!-- Navbar --><nav class="sticky top-0 z-50 bg-[#0d0d0d]/95 backdrop-blur-sm border-b border-accent-blue/10 shadow-lg shadow-black/50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <a href="#hero" class="text-2xl font-extrabold futuristic-accent tracking-widest transition duration-300 hover:opacity-80">
+                HAMZA.DEV
+            </a>
+            <div class="space-x-6 hidden md:flex font-medium">
+                <!-- Applied new nav-link-hover class -->
+                <a href="#about" class="nav-link-hover">About</a>
+                <a href="#skills" class="nav-link-hover">Skills</a>
+                <a href="#projects" class="nav-link-hover">Projects</a>
+                <a href="#contact" class="nav-link-hover">Contact</a>
+                <a href="#utility" class="nav-link-hover">Utility</a>
+            </div>
+            <button id="menu-button" class="md:hidden text-gray-100 futuristic-accent p-2 rounded-lg transition duration-200">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu --><div id="mobile-menu" class="hidden md:hidden bg-[#1a1a1a] border-t border-accent-blue/30">
+            <!-- Applied new nav-link-hover class to mobile links -->
+            <a href="#about" class="block py-2 px-6 hover:bg-[#00FFFF10] nav-link-hover">About</a>
+            <a href="#skills" class="block py-2 px-6 hover:bg-[#00FFFF10] nav-link-hover">Skills</a>
+            <a href="#projects" class="block py-2 px-6 hover:bg-[#00FFFF10] nav-link-hover">Projects</a>
+            <a href="#contact" class="block py-2 px-6 hover:bg-[#00FFFF10] nav-link-hover">Contact</a>
+            <a href="#utility" class="block py-2 px-6 hover:bg-[#00FFFF10] nav-link-hover">Utility</a>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section --><section id="hero" class="min-h-screen flex items-center justify-center text-center p-8 bg-cover bg-center">
+            <div class="max-w-4xl space-y-6">
+                <h1 class="text-6xl sm:text-8xl font-black tracking-tighter leading-tight">
+                    Hello, I'm <span class="futuristic-accent block mt-2">Hamza Shaikh</span>
+                </h1>
+                <p class="text-xl sm:text-3xl text-gray-300 font-light">
+                    A dedicated and creative
+                    <span class="font-bold futuristic-accent border-b-2 border-accent-blue/70">Web Developer</span>
+                </p>
+                <p class="text-lg text-gray-400 max-w-2xl mx-auto">
+                    Transforming modern concepts into seamless, high-performance digital experiences.
+                    <span class="futuristic-accent font-semibold">Ready for Full-Stack development.</span>
+                </p>
+                <div class="pt-8">
+                    <a href="#projects" class="futuristic-button inline-flex items-center px-8 py-3 bg-accent-blue/10 futuristic-accent font-semibold rounded-lg uppercase tracking-wider text-sm">
+                        View My Work
+                        <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-separator"></div>
+
+        <!-- About/Skills Section --><section id="about" class="container mx-auto px-4 sm:px-8 py-16 lg:py-24">
+            <h2 class="text-4xl sm:text-5xl font-extrabold text-center mb-16 futuristic-accent">
+                About Me & Expertise
+            </h2>
+
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <!-- About Text --><div class="bg-[#1a1a1a] p-8 rounded-xl shadow-xl shadow-black/50 border border-gray-700">
+                    <h3 class="text-3xl font-bold mb-4">The Developer</h3>
+                    <p class="text-gray-300 mb-4 leading-relaxed">
+                        I am Hamza Shaikh, a passionate Web Developer focused on the modern JavaScript ecosystem. My journey involves creating sleek, responsive, and efficient applications. I thrive on solving complex problems and constantly exploring new tools and frameworks to deliver superior user experiences.
+                    </p>
+                    <p class="text-gray-300 leading-relaxed">
+                        My philosophy centers on clean code, modular design, and an unwavering attention to detail—especially when it comes to the user interface. I ensure every project not only functions perfectly but also looks exceptional.
+                    </p>
+                </div>
+
+                <!-- Skills Grid --><div id="skills" class="space-y-6">
+                    <h3 class="text-3xl font-bold mb-4 futuristic-accent">Key Technologies</h3>
+                    <div class="grid grid-cols-3 gap-4">
+                        <!-- Skill Card Template -->
+                        <div class="bg-[#1a1a1a] p-4 text-center rounded-lg futuristic-border transition duration-300 hover:bg-[#00FFFF15] hover:shadow-xl hover:shadow-black/70">
+                            <i data-lucide="code" class="w-8 h-8 mx-auto mb-2 futuristic-accent"></i>
+                            <p class="text-sm font-medium">HTML & CSS</p>
+                        </div>
+                        <div class="bg-[#1a1a1a] p-4 text-center rounded-lg futuristic-border transition duration-300 hover:bg-[#00FFFF15] hover:shadow-xl hover:shadow-black/70">
+                            <i data-lucide="zap" class="w-8 h-8 mx-auto mb-2 futuristic-accent"></i>
+                            <p class="text-sm font-medium">JavaScript (ES6+)</p>
+                        </div>
+                        <div class="bg-[#1a1a1a] p-4 text-center rounded-lg futuristic-border transition duration-300 hover:bg-[#00FFFF15] hover:shadow-xl hover:shadow-black/70">
+                            <i data-lucide="atom" class="w-8 h-8 mx-auto mb-2 futuristic-accent"></i>
+                            <p class="text-sm font-medium">React.js</p>
+                        </div>
+                        <div class="bg-[#1a1a1a] p-4 text-center rounded-lg futuristic-border transition duration-300 hover:bg-[#00FFFF15] hover:shadow-xl hover:shadow-black/70">
+                            <i data-lucide="brush" class="w-8 h-8 mx-auto mb-2 futuristic-accent"></i>
+                            <p class="text-sm font-medium">Tailwind CSS</p>
+                        </div>
+                        <!-- Node.js emphasized for full-stack mention -->
+                        <div class="bg-[#1a1a1a] p-4 text-center rounded-lg futuristic-border transition duration-300 hover:bg-[#00FFFF15] hover:shadow-xl hover:shadow-black/70">
+                            <i data-lucide="server" class="w-8 h-8 mx-auto mb-2 futuristic-accent"></i>
+                            <p class="text-sm font-medium font-bold futuristic-accent">Node & Express</p>
+                        </div>
+                        <div class="bg-[#1a1a1a] p-4 text-center rounded-lg futuristic-border transition duration-300 hover:bg-[#00FFFF15] hover:shadow-xl hover:shadow-black/70">
+                            <i data-lucide="database" class="w-8 h-8 mx-auto mb-2 futuristic-accent"></i>
+                            <p class="text-sm font-medium">Database (SQL/NoSQL)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-separator"></div>
+
+        <!-- Projects Section --><section id="projects" class="container mx-auto px-4 sm:px-8 py-16 lg:py-24">
+            <h2 class="text-4xl sm:text-5xl font-extrabold text-center mb-16 futuristic-accent">
+                Featured Projects
+            </h2>
+
+            <div class="grid md:grid-cols-2 gap-10">
+                <!-- Project 1 (Provided Link) --><div class="bg-[#1a1a1a] rounded-xl overflow-hidden shadow-2xl shadow-black/50 border futuristic-border">
+                    <div class="p-6">
+                        <h3 class="text-3xl font-bold mb-3 futuristic-accent">iQRA Clothing E-commerce</h3>
+                        <p class="text-gray-400 mb-4">
+                            A fully functional e-commerce platform showcasing responsive design and modern styling techniques.
+                        </p>
+                        <ul class="flex flex-wrap gap-2 text-xs mb-6">
+                            <li class="px-3 py-1 bg-[#00FFFF10] futuristic-accent rounded-full border border-accent-blue/50">React</li>
+                            <li class="px-3 py-1 bg-[#00FFFF10] futuristic-accent rounded-full border border-accent-blue/50">Tailwind CSS</li>
+                            <li class="px-3 py-1 bg-[#00FFFF10] futuristic-accent rounded-full border border-accent-blue/50">Responsive Design</li>
+                        </ul>
+                        <a href="https://iqraclothing.netlify.app/" target="_blank" class="futuristic-button inline-flex items-center px-6 py-2 bg-accent-blue/05 futuristic-accent font-semibold rounded-lg text-sm">
+                            Live Demo
+                            <i data-lucide="external-link" class="w-4 h-4 ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 2 (Placeholder - Used a secondary tech accent) --><div class="bg-[#1a1a1a] rounded-xl overflow-hidden shadow-2xl shadow-black/50 border border-fuchsia-400/50">
+                    <div class="p-6">
+                        <h3 class="text-3xl font-bold mb-3 text-fuchsia-400">Task Manager Dashboard</h3>
+                        <p class="text-gray-400 mb-4">
+                            A comprehensive productivity dashboard built with real-time data synchronization features.
+                        </p>
+                        <ul class="flex flex-wrap gap-2 text-xs mb-6">
+                            <li class="px-3 py-1 bg-[#FF00FF10] text-fuchsia-400 rounded-full border border-fuchsia-400/50">Vue.js</li>
+                            <li class="px-3 py-1 bg-[#FF00FF10] text-fuchsia-400 rounded-full border border-fuchsia-400/50">Firebase</li>
+                            <li class="px-3 py-1 bg-[#FF00FF10] text-fuchsia-400 rounded-full border border-fuchsia-400/50">REST API</li>
+                        </ul>
+                        <button disabled class="inline-flex items-center px-6 py-2 bg-gray-700 text-gray-400 font-semibold rounded-lg text-sm cursor-not-allowed opacity-70 border border-gray-600">
+                            Coming Soon
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-separator"></div>
+        
+        <!-- Cyber Utility Section -->
+        <section id="utility" class="container mx-auto px-4 sm:px-8 py-16 lg:py-24 text-center">
+            <h2 class="text-4xl sm:text-5xl font-extrabold mb-8 futuristic-accent">
+                Cyber Utility: Hash Generator
+            </h2>
+            <p class="text-xl text-gray-400 mb-12 max-w-2xl mx-auto">
+                Demonstrating Full-Stack capabilities. Enter any project name below to generate a secure, segmented SHA-256 token (simulated Python backend call).
+            </p>
+
+            <div class="max-w-xl mx-auto space-y-6">
+                
+                <div class="bg-[#1a1a1a] p-8 rounded-xl futuristic-border shadow-lg shadow-black/50">
+                    <input type="text" id="projectInput" placeholder="Enter Project Name to Secure..." class="w-full p-3 rounded-lg bg-[#0d0d0d] border border-accent-blue/40 focus:ring-1 focus:ring-accent-blue focus:border-accent-blue text-gray-100 mb-4" required value="Project Genesis">
+                    
+                    <button id="hashButton" onclick="runCyberHashUtility()" class="futuristic-button w-full px-6 py-3 bg-accent-blue/08 futuristic-accent font-semibold rounded-lg uppercase tracking-wider">
+                        Generate Secure Hash
+                        <i data-lucide="fingerprint" class="w-4 h-4 ml-2 inline-block"></i>
+                    </button>
+                    
+                    <div id="hashOutput" class="mt-6 p-4 text-left bg-[#0d0d0d] rounded-lg border border-accent-blue/20 min-h-[50px]">
+                        <p class="text-gray-500 text-sm">Output will appear here...</p>
+                    </div>
+                </div>
+                
+            </div>
+        </section>
+        
+        <div class="section-separator"></div>
+
+        <!-- Contact Section --><section id="contact" class="container mx-auto px-4 sm:px-8 py-16 lg:py-24 text-center">
+            <h2 class="text-4xl sm:text-5xl font-extrabold mb-8 futuristic-accent">
+                Let's Connect
+            </h2>
+            <p class="text-xl text-gray-400 mb-12 max-w-2xl mx-auto">
+                Have a project idea, or just want to chat about web development? Send me an email—I'd love to hear from you.
+            </p>
+
+            <div class="max-w-xl mx-auto space-y-6">
+                <!-- Email Link --><div class="bg-[#1a1a1a] p-6 rounded-xl futuristic-border shadow-lg shadow-black/50">
+                    <p class="text-lg font-medium text-gray-300 mb-2">My Work Email:</p>
+                    <a href="mailto:iffatshaikh43@gmail.com" class="text-2xl font-bold futuristic-accent hover:underline transition duration-200">
+                        iffatshaikh43@gmail.com
+                    </a>
+                </div>
+
+                <!-- Mock Contact Form (can be wired up later) --><form class="space-y-4 bg-[#1a1a1a] p-8 rounded-xl border border-gray-700 shadow-lg shadow-black/50">
+                    <input type="text" placeholder="Your Name" class="w-full p-3 rounded-lg bg-[#0d0d0d] border border-accent-blue/40 focus:ring-1 focus:ring-accent-blue focus:border-accent-blue text-gray-100" required>
+                    <input type="email" placeholder="Your Email" class="w-full p-3 rounded-lg bg-[#0d0d0d] border border-accent-blue/40 focus:ring-1 focus:ring-accent-blue focus:border-accent-blue text-gray-100" required>
+                    <textarea placeholder="Your Message" rows="4" class="w-full p-3 rounded-lg bg-[#0d0d0d] border border-accent-blue/40 focus:ring-1 focus:ring-accent-blue focus:border-accent-blue text-gray-100" required></textarea>
+                    <button type="submit" class="futuristic-button w-full px-6 py-3 bg-accent-blue/08 futuristic-accent font-semibold rounded-lg uppercase tracking-wider">
+                        Send Message
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer --><footer class="mt-16 py-8 border-t border-accent-blue/10 bg-[#1a1a1a]">
+        <div class="container mx-auto px-4 sm:px-8 text-center text-gray-500">
+            <p>&copy; 2025 Hamza Shaikh. All Rights Reserved. | Built with Futuristic Code</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Mobile Menu, API Call, and Particle Effect -->
+    <script>
+        // --- API Call Function (Unchanged) ---
+        async function runCyberHashUtility() {
+            const inputElement = document.getElementById('projectInput');
+            const outputElement = document.getElementById('hashOutput');
+            const button = document.getElementById('hashButton');
+            const projectName = inputElement.value.trim();
+            
+            if (!projectName) {
+                outputElement.innerHTML = '<p class="text-red-400 text-sm">Please enter a project name.</p>';
+                return;
+            }
+
+            // Start loading state
+            const originalButtonText = button.innerHTML;
+            button.innerHTML = 'PROCESSING... <i data-lucide="loader" class="w-4 h-4 ml-2 inline-block animate-spin"></i>';
+            button.disabled = true;
+            outputElement.innerHTML = '<p class="text-accent-blue text-sm">Initiating secure server connection...</p>';
+            lucide.createIcons(); // Update icon
+
+            try {
+                // IMPORTANT: The URL must match where your Python server is running (Step 1)
+                const response = await fetch('http://127.0.0.1:5000/api/hash', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ projectName: projectName })
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.status === 'SUCCESS') {
+                    outputElement.innerHTML = `
+                        <div class="font-mono text-xs sm:text-sm space-y-2">
+                            <p><span class="futuristic-accent">STATUS:</span> <span class="text-green-400">SECURED</span></p>
+                            <p><span class="futuristic-accent">INPUT:</span> ${data.input}</p>
+                            <p><span class="futuristic-accent">HASH:</span> <span class="break-all">${data.hash}</span></p>
+                        </div>
+                    `;
+                } else {
+                    throw new Error(data.message || 'Server error occurred.');
+                }
+
+            } catch (error) {
+                outputElement.innerHTML = `<p class="text-red-400 text-sm">ERROR: Failed to connect to Python Server (Code 5003). Ensure 'app.py' is running.</p>`;
+                console.error('API Call Error:', error);
+            } finally {
+                // Reset button state
+                button.innerHTML = originalButtonText;
+                button.disabled = false;
+                lucide.createIcons();
+            }
+        }
+        // --- End API Call Function ---
+
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize Lucide icons
+            lucide.createIcons();
+
+            // Mobile Menu Toggle Logic
+            const menuButton = document.getElementById('menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            menuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                const icon = menuButton.querySelector('i');
+                if (mobileMenu.classList.contains('hidden')) {
+                    icon.setAttribute('data-lucide', 'menu');
+                } else {
+                    icon.setAttribute('data-lucide', 'x');
+                }
+                lucide.createIcons(); // Re-initialize icons after changing data-lucide
+            });
+
+            // Smooth Scroll for Nav Links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+
+                    // Close mobile menu on click
+                    if (!mobileMenu.classList.contains('hidden')) {
+                         mobileMenu.classList.add('hidden');
+                         menuButton.querySelector('i').setAttribute('data-lucide', 'menu');
+                         lucide.createIcons();
+                    }
+
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+
+
+            // --- NEW: Cyber Particle Trail Logic ---
+            const canvas = document.getElementById('fun-canvas');
+            const ctx = canvas.getContext('2d');
+            const particles = [];
+            let mouseX = 0;
+            let mouseY = 0;
+
+            // Set canvas size on load and resize
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+
+            // Particle Class
+            class Particle {
+                constructor(x, y) {
+                    this.x = x;
+                    this.y = y;
+                    this.size = Math.random() * 2 + 1; // Size 1 to 3
+                    this.opacity = 0.8;
+                    // Give a slight velocity for dispersion
+                    this.velocity = {
+                        x: (Math.random() - 0.5) * 1.5,
+                        y: (Math.random() - 0.5) * 1.5
+                    };
+                    // DECAY RATE REDUCED to compensate for faster clearing, keeping the trail clean
+                    this.decayRate = 0.01; 
+                }
+
+                update() {
+                    // Move the particle
+                    this.x += this.velocity.x;
+                    this.y += this.velocity.y;
+                    // Fade the particle
+                    this.opacity -= this.decayRate;
+                }
+
+                draw() {
+                    ctx.fillStyle = `rgba(0, 255, 255, ${this.opacity})`; // Neon Blue color with dynamic opacity
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.closePath();
+                    ctx.fill();
+                    
+                    // Add a tiny glow effect
+                    ctx.shadowBlur = 5;
+                    ctx.shadowColor = 'rgba(0, 255, 255, 0.5)';
+                }
+            }
+            
+            // Mouse/Touch Tracking Handler
+            function updatePosition(event) {
+                let x, y;
+                if (event.touches) {
+                    x = event.touches[0].clientX;
+                    y = event.touches[0].clientY;
+                } else {
+                    x = event.clientX;
+                    y = event.clientY;
+                }
+                
+                // Add a small cluster of particles at the new position
+                for (let i = 0; i < 2; i++) {
+                    particles.push(new Particle(x, y));
+                }
+            }
+            
+            window.addEventListener('mousemove', updatePosition);
+            window.addEventListener('touchmove', updatePosition);
+            window.addEventListener('touchstart', updatePosition); // To catch initial touch press
+
+            // Animation Loop
+            function animate() {
+                requestAnimationFrame(animate);
+                
+                // CLEARING ALPHA INCREASED to quickly override any lingering glow
+                ctx.fillStyle = 'rgba(13, 13, 13, 0.5)'; 
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                
+                // Reset shadow properties for general draw
+                ctx.shadowBlur = 0;
+                ctx.shadowColor = 'transparent';
+
+                for (let i = 0; i < particles.length; i++) {
+                    particles[i].update();
+                    particles[i].draw();
+
+                    // Remove particles that have faded away
+                    if (particles[i].opacity < 0.05) {
+                        particles.splice(i, 1);
+                        i--;
+                    }
+                }
+            }
+
+            animate();
+            // --- END: Cyber Particle Trail Logic ---
+        });
+    </script>
+</body>
+</html>
